@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=NEXUS - Menú de aplicaciones
+Comment=Abrir el menú de aplicaciones de XFCE
+Exec=xfce4-popup-applicationsmenu
+Icon=org.xfce.panel.applicationsmenu
+Terminal=false
+Categories=System;Utility;
