@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#070b18"/>
+    <stop offset=".55" stop-color="#101b3b"/>
+    <stop offset="1" stop-color="#24104a"/>
+  </linearGradient>
+  <radialGradient id="glow">
+    <stop offset="0" stop-color="#267cff" stop-opacity=".45"/>
+    <stop offset="1" stop-color="#267cff" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<circle cx="1450" cy="370" r="650" fill="url(#glow)"/>
+<g fill="none" stroke="#4a8dff" stroke-opacity=".16">
+  <path d="M0 800 600 200 1200 800 1800 200 1920 320" stroke-width="2"/>
+  <path d="M0 900 700 200 1400 900 1920 380" stroke-width="1"/>
+  <circle cx="1450" cy="430" r="260" stroke-width="2"/>
+  <circle cx="1450" cy="430" r="310" stroke-width="1"/>
+</g>
+<g font-family="Arial, sans-serif">
+  <text x="150" y="475" font-size="34" letter-spacing="12" fill="#91baff">YOUR DIGITAL UNIVERSE</text>
+  <text x="140" y="610" font-size="142" font-weight="bold" letter-spacing="5" fill="#f4f7ff">NEXUS</text>
+  <text x="155" y="680" font-size="38" letter-spacing="17" fill="#6eb7ff">OPERATING SYSTEM</text>
+  <rect x="155" y="735" width="240" height="5" rx="2" fill="#4a91ff"/>
+</g>
+</svg>
