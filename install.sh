@@ -13,7 +13,7 @@ if ! command -v xfconf-query >/dev/null 2>&1 || ! command -v xfce4-popup-applica
   echo "No se detectó el entorno XFCE completo. Este prototipo requiere Ubuntu 24.04 con XFCE y su menú de aplicaciones."
   exit 1
 fi
-for required in "$ASSET_DIR/nexus-wallpaper.svg" "$CONFIG_DIR/gtk-3.0/gtk.css" "$DESKTOP_DIR/welcome.html" "$DESKTOP_DIR/nexus-menu.desktop" "$DESKTOP_DIR/nexus-files.py" "$DESKTOP_DIR/nexus-dock.py" "$DESKTOP_DIR/nexus-login-preview.html"; do
+for required in "$ASSET_DIR/nexus-wallpaper.svg" "$CONFIG_DIR/gtk-3.0/gtk.css" "$DESKTOP_DIR/welcome.html" "$DESKTOP_DIR/nexus-menu.desktop" "$DESKTOP_DIR/nexus-files.py" "$DESKTOP_DIR/nexus-dock.py" "$DESKTOP_DIR/nexus-login-preview.html" "$DESKTOP_DIR/nexus-control-center.py"; do
   if [[ ! -s "$required" ]]; then
     echo "Falta un archivo necesario: $required"
     exit 1
@@ -41,7 +41,7 @@ echo "[2/4] Instalando centro de bienvenida y NEXUS Files..."
 install -m 0644 "$DESKTOP_DIR/welcome.html" "$APP_DIR/welcome.html"
 install -m 0644 "$DESKTOP_DIR/nexus-files.py" "$APP_DIR/nexus-files.py"
 install -m 0644 "$DESKTOP_DIR/nexus-dock.py" "$APP_DIR/nexus-dock.py"
-install -m 0644 "$DESKTOP_DIR/nexus-login-preview.html" "$APP_DIR/nexus-login-preview.html"
+install -m 0644 "$DESKTOP_DIR/nexus-login-preview.html" "$APP_DIR/nexus-login-preview.html"\ninstall -m 0644 "$DESKTOP_DIR/nexus-control-center.py" "$APP_DIR/nexus-control-center.py"
 cat > "$USER_APPS/nexus-welcome.desktop" <<DESKTOP
 [Desktop Entry]
 Version=1.0
@@ -90,7 +90,7 @@ Icon=preferences-desktop
 Terminal=false
 Categories=Utility;
 DESKTOP
-  echo "NEXUS Files y NEXUS Dock disponibles (Tkinter detectado)."
+  cat > "$USER_APPS/nexus-control-center.desktop" <<DESKTOP\n[Desktop Entry]\nVersion=1.0\nType=Application\nName=NEXUS Control Center\nComment=Panel de herramientas y configuración NEXUS\nExec=python3 "$APP_DIR/nexus-control-center.py"\nIcon=preferences-system\nTerminal=false\nCategories=Settings;Utility;\nDESKTOP\n  echo "NEXUS Files, NEXUS Dock y Control Center disponibles (Tkinter detectado)."
 else
   cat > "$USER_APPS/nexus-files.desktop" <<'DESKTOP'
 [Desktop Entry]
@@ -103,7 +103,7 @@ Icon=system-file-manager
 Terminal=false
 Categories=Utility;FileManager;
 DESKTOP
-  rm -f "$USER_APPS/nexus-dock.desktop"
+  rm -f "$USER_APPS/nexus-dock.desktop" "$USER_APPS/nexus-control-center.desktop"
   echo "Tkinter no está instalado: se usará Thunar y no se creará NEXUS Dock. No se instalaron paquetes."
 fi
 
@@ -148,8 +148,8 @@ Terminal=false
 Categories=Utility;
 DESKTOP
 
-echo "NEXUS OS Prototype 0.7 quedó aplicado al usuario actual."
-echo "Buscá NEXUS Dock, NEXUS Files y NEXUS - Vista previa de inicio de sesión en Aplicaciones si Tkinter está disponible."
+echo "NEXUS OS Prototype 0.8 quedó aplicado al usuario actual."
+echo "Buscá NEXUS Control Center, NEXUS Dock, NEXUS Files y NEXUS - Vista previa de inicio de sesión en Aplicaciones si Tkinter está disponible."
 echo "El selector de ventanas del Dock requiere wmctrl; el resto de los accesos funciona sin él."
 echo "El panel original de XFCE no se modifica."
 echo "Si algún cambio visual no aparece, cerrá sesión y volvé a entrar."
