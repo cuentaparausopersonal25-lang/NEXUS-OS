@@ -1,58 +1,53 @@
-# NEXUS OS — proyecto inicial
+# NEXUS OS — prototipo 0.2
 
-**NEXUS OS** es el nombre provisional de una distribución Linux ligera, basada en Ubuntu LTS y con escritorio XFCE personalizado.
+**NEXUS OS** es el prototipo de una distribución Linux ligera, basada en Ubuntu LTS y con escritorio XFCE personalizado.
 
-## Objetivo de esta primera versión
+## Novedades de 0.2
 
-Esta entrega es el **prototipo de personalización**, no una ISO instalable todavía. Incluye:
-- Instalador de personalización para una instalación Ubuntu/XFCE existente.
-- Menú de bienvenida y configuración inicial.
-- Tema visual oscuro azul/violeta y fondo SVG.
-- Aplicaciones opcionales: no instala IA local ni servicios pesados.
-- Flujo de GitHub Actions para validar los archivos sin usar tu PC.
+- Tema GTK 3 oscuro con identidad visual azul y violeta.
+- Fondo SVG de NEXUS.
+- Acceso de bienvenida local al README del proyecto.
+- Instalador que aplica el tema al usuario actual.
+- Validación automática de los archivos en GitHub Actions.
+- Sin IA local, paquetes adicionales, procesos residentes ni servicios en segundo plano.
 
-## Requisitos
+## Estado del proyecto
 
-- Ubuntu 24.04 LTS de 64 bits con XFCE.
-- Usuario con permisos `sudo`.
-- 2 GB de RAM pueden servir para el escritorio XFCE, aunque el rendimiento depende del equipo.
-- Conexión a Internet durante la instalación de paquetes.
+Esta entrega es una **personalización inicial de XFCE**, no una distribución independiente ni una ISO booteable todavía. No reemplaza Windows, no instala un kernel propio y no modifica particiones.
 
-> No ejecutes el instalador en tu Windows ni en tu PC principal todavía. Primero probalo en una máquina virtual o en una instalación de prueba. Hacé copia de seguridad.
+## Requisitos para probar
+
+- Ubuntu 24.04 de 64 bits con XFCE.
+- Usuario normal (no root).
+- Copia de seguridad de los archivos importantes.
+
+No lo ejecutes en tu Windows ni en tu PC principal todavía. Primero probalo en un entorno de prueba compatible. El instalador modifica el tema GTK del usuario y el fondo del escritorio.
 
 ## Instalación de prueba
 
-1. Descargá una instalación limpia de Ubuntu 24.04 y elegí XFCE (o instalá `xubuntu-desktop`).
-2. Copiá esta carpeta al sistema de prueba.
-3. Abrí una terminal dentro de la carpeta.
-4. Ejecutá:
+1. Descargá el repositorio completo en un equipo de prueba con Ubuntu 24.04 y XFCE.
+2. Abrí una terminal dentro de la carpeta del proyecto.
+3. Ejecutá:
 
 ```bash
 chmod +x install.sh
 ./install.sh
 ```
 
-El instalador muestra lo que va a hacer y pide confirmación antes de modificar el escritorio. No elimina archivos personales.
+4. Leé el resumen y confirmá con `s` si querés aplicar los cambios.
 
-## Qué NO hace todavía
-
-- No es una ISO booteable.
-- No reemplaza Windows ni modifica particiones.
-- No instala un kernel propio.
-- No incluye IA local, minería, telemetría propia ni servicios residentes.
-- No promete compatibilidad con todo el hardware.
-
-## Próximas etapas
-
-1. Probar la personalización en una máquina virtual.
-2. Crear identidad visual, menú, panel y aplicaciones propias.
-3. Preparar una imagen ISO reproducible en un runner de nube.
-4. Probar arranque UEFI/BIOS, Wi-Fi, audio, gráficos y suspensión.
-5. Publicar versiones firmadas y sumas SHA256.
+Para volver al tema GTK anterior, restaurá tu archivo de configuración anterior o eliminá `~/.config/gtk-3.0/gtk.css` y cerrá sesión. Para el fondo, elegí otra imagen desde la configuración del escritorio XFCE.
 
 ## Estructura
 
-- `install.sh`: instalador seguro de personalización.
-- `config/`: configuración inicial XFCE.
-- `assets/`: identidad visual.
-- `.github/workflows/`: validación automática en GitHub.
+- `install.sh`: aplica la personalización al usuario actual.
+- `config/gtk-3.0/gtk.css`: tema GTK 3 ligero.
+- `assets/nexus-wallpaper.svg`: fondo de NEXUS.
+- `.github/workflows/validate.yml`: validación automática.
+
+## Próximas etapas
+
+1. Diseñar el panel y menú XFCE sin reemplazar la configuración del usuario a ciegas.
+2. Crear aplicaciones propias y un explorador de archivos personalizado.
+3. Probar compatibilidad en máquinas virtuales o equipos de prueba.
+4. Preparar una ISO reproducible en un runner de nube y verificar su arranque antes de publicarla.
