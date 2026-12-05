@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS OS — Vista previa de inicio de sesión</title>
+<style>
+:root{color-scheme:dark;--bg:#070d1b;--panel:#111d35;--line:#29446d;--blue:#347be0;--cyan:#75d9ff;--text:#f1f7ff;--muted:#a9bddb}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:16px system-ui,Segoe UI,sans-serif;color:var(--text);background:radial-gradient(ellipse at 50% 18%,#23477e 0,transparent 42%),linear-gradient(145deg,#070d1b,#101a30);display:grid;place-items:center;padding:24px}
+.screen{width:min(900px,100%);min-height:520px;border:1px solid #36547e;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;background:#0b1427dd;box-shadow:0 30px 100px #0009}
+.brand{padding:clamp(30px,7vw,70px);display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#142b50aa,#0a1326aa)}
+.mark{width:62px;height:62px;border:1px solid var(--cyan);border-radius:19px;display:grid;place-items:center;color:var(--cyan);font-size:34px;font-weight:800;background:#17345b}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-.06em;margin:25px 0 14px}h1 span{color:var(--cyan)}p{color:var(--muted);line-height:1.6}.version{font-size:12px;letter-spacing:.18em;color:var(--cyan)}
+.login{padding:clamp(28px,5vw,54px);display:flex;flex-direction:column;justify-content:center;background:#111c32;border-left:1px solid var(--line)}
+.avatar{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#1d3d69;border:1px solid #5ba7ff;font-size:32px;margin-bottom:20px}
+label{display:block;font-size:13px;color:var(--muted);margin:16px 0 7px}input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #35527d;background:#091326;color:var(--text);font:inherit}button{margin-top:22px;width:100%;border:0;border-radius:10px;padding:13px;background:linear-gradient(90deg,#2866c3,#268dbb);color:white;font-weight:700;font:inherit;cursor:pointer}button:hover{filter:brightness(1.12)}.note{font-size:12px;margin-top:18px}.clock{font-size:13px;color:#9cb5d8;margin-top:30px}
+@media(max-width:680px){.screen{grid-template-columns:1fr}.brand{min-height:270px}.login{border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<main class="screen">
+<section class="brand"><div><div class="mark">N</div><div class="version">NEXUS OPERATING SYSTEM · CONCEPT 0.7</div><h1>Bienvenido<br>a <span>NEXUS.</span></h1><p>Un espacio simple, moderno y tuyo. El próximo paso hacia una experiencia de escritorio con identidad propia.</p></div><div class="clock">INICIO DE SESIÓN · DISEÑO DE CONCEPTO</div></section>
+<section class="login"><div class="avatar">N</div><h2>Hola de nuevo</h2><p>Esta es una vista previa visual del futuro inicio de sesión de NEXUS.</p><label for="user">Usuario de ejemplo</label><input id="user" value="Usuario NEXUS" readonly><label for="pass">Contraseña de ejemplo</label><input id="pass" type="password" value="nexus-demo" readonly><button type="button" onclick="document.getElementById('notice').textContent='Vista de demostración: no inicia sesión ni valida credenciales.'">Vista de demostración</button><p class="note" id="notice">No ingreses credenciales reales. Esta pantalla no controla cuentas ni bloquea el equipo.</p></section>
+</main>
+</body></html>
