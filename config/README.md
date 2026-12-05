@@ -1,15 +1,10 @@
-
 # Configuración de NEXUS OS
 
-Esta carpeta contiene los ajustes y configuraciones del sistema operativo.
+Esta carpeta contiene los ajustes visuales del prototipo.
 
-Aquí se guardarán:
+## NEXUS OS 0.2
 
-- Configuración del escritorio XFCE.
-- Temas visuales.
-- Iconos.
-- Accesos directos.
-- Preferencias del usuario.
-- Configuraciones del sistema.
+- `gtk-3.0/gtk.css`: tema GTK ligero con paleta azul, violeta y superficies oscuras.
+- No agrega procesos residentes, animaciones pesadas ni servicios en segundo plano.
 
-Los archivos se agregarán progresivamente durante el desarrollo de NEXUS OS.
+El instalador copia el tema a `~/.config/gtk-3.0/gtk.css` del usuario que lo ejecuta.
