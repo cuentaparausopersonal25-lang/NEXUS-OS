@@ -1,0 +1,71 @@
+/* NEXUS OS 0.2 — GTK 3 visual theme
+   Lightweight CSS only; no background services or animations. */
+@define-color nexus_bg #0b1020;
+@define-color nexus_panel #111a30;
+@define-color nexus_surface #182541;
+@define-color nexus_blue #4a91ff;
+@define-color nexus_cyan #69c8ff;
+@define-color nexus_text #edf4ff;
+@define-color nexus_muted #a9bad6;
+
+* {
+  -gtk-primary-button-warps-slider: false;
+}
+window, .background {
+  background-color: @nexus_bg;
+  color: @nexus_text;
+}
+headerbar, .titlebar {
+  background: linear-gradient(to bottom, #172746, #101a30);
+  color: @nexus_text;
+  border-color: #263c62;
+  box-shadow: none;
+}
+headerbar button, button {
+  background-image: none;
+  background-color: @nexus_surface;
+  color: @nexus_text;
+  border: 1px solid #2c4268;
+  border-radius: 7px;
+  box-shadow: none;
+}
+button:hover {
+  background-color: #24395f;
+  border-color: @nexus_blue;
+}
+button:checked, button:active {
+  background-color: #1d3c70;
+  border-color: @nexus_cyan;
+}
+entry, textview, spinbutton, combobox,
+treeview.view, list, row {
+  background-color: #101a2e;
+  color: @nexus_text;
+  border-color: #2b4166;
+  caret-color: @nexus_cyan;
+}
+entry:focus, spinbutton:focus {
+  border-color: @nexus_blue;
+}
+menu, .menu, popover, tooltip {
+  background-color: @nexus_panel;
+  color: @nexus_text;
+  border: 1px solid #30476e;
+}
+menuitem:hover, modelbutton:hover {
+  background-color: #20385f;
+}
+notebook header {
+  background-color: @nexus_panel;
+}
+notebook tab:checked {
+  background-color: #20385f;
+  color: @nexus_cyan;
+}
+scale highlight, progressbar progress {
+  background-color: @nexus_blue;
+}
+scrollbar slider {
+  background-color: #405b85;
+  border-radius: 8px;
+}
