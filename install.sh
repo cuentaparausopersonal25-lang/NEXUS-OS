@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-SCRIPT_DIR="$(cd -- "$(dirname -- "\${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_DIR="$SCRIPT_DIR/config"
 ASSET_DIR="$SCRIPT_DIR/assets"
 DESKTOP_DIR="$SCRIPT_DIR/desktop"
 
-if [[ "\${EUID}" -eq 0 ]]; then
+if [[ "${EUID}" -eq 0 ]]; then
   echo "No ejecutes este instalador como root. Usá tu usuario normal."
   exit 1
 fi
@@ -13,7 +13,7 @@ if ! command -v xfconf-query >/dev/null 2>&1 || ! command -v xfce4-popup-applica
   echo "No se detectó el entorno XFCE completo. Este prototipo requiere Ubuntu 24.04 con XFCE y su menú de aplicaciones."
   exit 1
 fi
-for required in "$ASSET_DIR/nexus-wallpaper.svg" "$CONFIG_DIR/gtk-3.0/gtk.css" "$DESKTOP_DIR/welcome.html" "$DESKTOP_DIR/nexus-menu.desktop"; do
+for required in "$ASSET_DIR/nexus-wallpaper.svg" "$CONFIG_DIR/gtk-3.0/gtk.css" "$DESKTOP_DIR/welcome.html" "$DESKTOP_DIR/nexus-menu.desktop" "$DESKTOP_DIR/nexus-files.py"; do
   if [[ ! -s "$required" ]]; then
     echo "Falta un archivo necesario: $required"
     exit 1
@@ -23,9 +23,8 @@ done
 echo "=========================================="
 echo "          NEXUS OS - CONFIGURADOR"
 echo "=========================================="
-echo "Aplicará el fondo, el tema GTK, la bienvenida y el acceso al menú NEXUS."
-echo "No formatea discos, no cambia particiones y no instala IA."
-echo "No instala paquetes ni agrega servicios en segundo plano."
+echo "Aplicará el fondo, el tema GTK, la bienvenida y las herramientas NEXUS."
+echo "No formatea discos, no cambia particiones ni instala servicios."
 echo
 read -r -p "¿Continuar? [s/N] " answer
 [[ "$answer" =~ ^[sS]$ ]] || { echo "Cancelado."; exit 0; }
@@ -38,8 +37,9 @@ echo "[1/4] Copiando identidad visual..."
 install -m 0644 "$ASSET_DIR/nexus-wallpaper.svg" "$HOME/.local/share/backgrounds/nexus/nexus-wallpaper.svg"
 install -m 0644 "$CONFIG_DIR/gtk-3.0/gtk.css" "$HOME/.config/gtk-3.0/gtk.css"
 
-echo "[2/4] Instalando centro de bienvenida..."
+echo "[2/4] Instalando centro de bienvenida y NEXUS Files..."
 install -m 0644 "$DESKTOP_DIR/welcome.html" "$APP_DIR/welcome.html"
+install -m 0644 "$DESKTOP_DIR/nexus-files.py" "$APP_DIR/nexus-files.py"
 cat > "$USER_APPS/nexus-welcome.desktop" <<DESKTOP
 [Desktop Entry]
 Version=1.0
@@ -52,7 +52,7 @@ Terminal=false
 Categories=Utility;
 DESKTOP
 
-echo "[3/4] Creando accesos rápidos y menú NEXUS..."
+echo "[3/4] Creando accesos rápidos..."
 cat > "$USER_APPS/nexus-menu.desktop" <<'DESKTOP'
 [Desktop Entry]
 Version=1.0
@@ -64,17 +64,35 @@ Icon=org.xfce.panel.applicationsmenu
 Terminal=false
 Categories=System;Utility;
 DESKTOP
-cat > "$USER_APPS/nexus-files.desktop" <<'DESKTOP'
+
+if python3 -c 'import tkinter' >/dev/null 2>&1; then
+  cat > "$USER_APPS/nexus-files.desktop" <<DESKTOP
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=NEXUS - Archivos
-Comment=Abrir el explorador de archivos
+Name=NEXUS Files
+Comment=Explorador ligero de archivos NEXUS
+Exec=python3 "$APP_DIR/nexus-files.py"
+Icon=system-file-manager
+Terminal=false
+Categories=Utility;FileManager;
+DESKTOP
+  echo "NEXUS Files: interfaz propia disponible (Tkinter detectado)."
+else
+  cat > "$USER_APPS/nexus-files.desktop" <<'DESKTOP'
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=NEXUS - Archivos (Thunar)
+Comment=Abrir el explorador de archivos XFCE
 Exec=thunar
 Icon=system-file-manager
 Terminal=false
 Categories=Utility;FileManager;
 DESKTOP
+  echo "Tkinter no está instalado: se usará Thunar como alternativa. No se instalaron paquetes."
+fi
+
 cat > "$USER_APPS/nexus-settings.desktop" <<'DESKTOP'
 [Desktop Entry]
 Version=1.0
@@ -104,7 +122,7 @@ xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/image-path \
   2>/dev/null || true
 
 echo
-echo "NEXUS OS Prototype 0.4 quedó aplicado al usuario actual."
-echo "Buscá “NEXUS - Menú de aplicaciones” en Aplicaciones para abrir el menú XFCE."
-echo "También tenés accesos NEXUS para Bienvenida, Archivos, Configuración y Terminal."
+echo "NEXUS OS Prototype 0.5 quedó aplicado al usuario actual."
+echo "Buscá NEXUS Files (o NEXUS - Archivos) en Aplicaciones."
+echo "También tenés accesos NEXUS para Bienvenida, Menú, Configuración y Terminal."
 echo "Si algún cambio visual no aparece, cerrá sesión y volvé a entrar."
