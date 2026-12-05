@@ -18,7 +18,9 @@ jobs:
           test -s install.sh
           test -s assets/nexus-wallpaper.svg
           test -s config/gtk-3.0/gtk.css
+          test -s config/xfce/README.md
           test -s desktop/welcome.html
+          test -s desktop/nexus-menu.desktop
       - name: Check SVG is well-formed
         run: |
           python3 - <<'PY'
@@ -26,8 +28,10 @@ jobs:
           ET.parse("assets/nexus-wallpaper.svg")
           print("SVG OK")
           PY
-      - name: Check launcher definitions
+      - name: Check shell and desktop launchers
         run: |
+          grep -q "xfce4-popup-applicationsmenu" install.sh
           grep -q "Exec=thunar" install.sh
           grep -q "Exec=xfce4-settings-manager" install.sh
           grep -q "Exec=xfce4-terminal" install.sh
+          grep -q "Exec=xfce4-popup-applicationsmenu" desktop/nexus-menu.desktop
