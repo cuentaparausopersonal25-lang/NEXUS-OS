@@ -1,11 +1,12 @@
-# NEXUS OS — prototipo 0.6
+# NEXUS OS — prototipo 0.7
 
 **NEXUS OS** es un prototipo de distribución Linux ligera basado en Ubuntu 24.04 LTS y XFCE.
 
-## Novedades de 0.6
+## Novedades de 0.7
 - Tema GTK 3 oscuro azul/violeta y fondo NEXUS.
 - Centro de bienvenida local y acceso al menú nativo de XFCE.
 - **NEXUS Files**, explorador liviano opcional hecho con Python + Tkinter.
+- **NEXUS Login Preview**, maqueta visual local de la futura pantalla de inicio de sesión. No autentica usuarios ni modifica LightDM/GDM.
 - **NEXUS Dock**, barra independiente con accesos a Archivos, Bienvenida, Configuración y Terminal.
 - Si `wmctrl` está disponible, el Dock muestra ventanas abiertas y permite activarlas. Sin `wmctrl`, los accesos rápidos siguen funcionando.
 - Tkinter es opcional. Si no está disponible, se usa Thunar y no se crea el acceso al Dock.
@@ -39,6 +40,7 @@ El instalador copia archivos a tu carpeta personal, crea accesos locales y cambi
 ## Archivos principales
 - `install.sh`: instalador.
 - `desktop/nexus-files.py`: explorador de archivos.
+- `desktop/nexus-login-preview.html`: concepto visual de inicio de sesión, sin autenticación.
 - `desktop/nexus-dock.py`: barra de accesos y selector opcional de ventanas.
 - `desktop/welcome.html`: centro de bienvenida.
 - `config/gtk-3.0/gtk.css`: tema GTK.
