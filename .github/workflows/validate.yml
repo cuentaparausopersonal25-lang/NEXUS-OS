@@ -1,0 +1,26 @@
+name: Validate NEXUS OS prototype
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check shell syntax
+        run: bash -n install.sh
+      - name: Check required files
+        run: |
+          test -s README.md
+          test -s install.sh
+          test -s assets/nexus-wallpaper.svg
+      - name: Check SVG is well-formed
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          ET.parse("assets/nexus-wallpaper.svg")
+          print("SVG OK")
+          PY
