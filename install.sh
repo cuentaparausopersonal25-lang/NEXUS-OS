@@ -13,7 +13,7 @@ if ! command -v xfconf-query >/dev/null 2>&1 || ! command -v xfce4-popup-applica
   echo "No se detectó el entorno XFCE completo. Este prototipo requiere Ubuntu 24.04 con XFCE y su menú de aplicaciones."
   exit 1
 fi
-for required in "$ASSET_DIR/nexus-wallpaper.svg" "$CONFIG_DIR/gtk-3.0/gtk.css" "$DESKTOP_DIR/welcome.html" "$DESKTOP_DIR/nexus-menu.desktop" "$DESKTOP_DIR/nexus-files.py" "$DESKTOP_DIR/nexus-dock.py"; do
+for required in "$ASSET_DIR/nexus-wallpaper.svg" "$CONFIG_DIR/gtk-3.0/gtk.css" "$DESKTOP_DIR/welcome.html" "$DESKTOP_DIR/nexus-menu.desktop" "$DESKTOP_DIR/nexus-files.py" "$DESKTOP_DIR/nexus-dock.py" "$DESKTOP_DIR/nexus-login-preview.html"; do
   if [[ ! -s "$required" ]]; then
     echo "Falta un archivo necesario: $required"
     exit 1
@@ -41,6 +41,7 @@ echo "[2/4] Instalando centro de bienvenida y NEXUS Files..."
 install -m 0644 "$DESKTOP_DIR/welcome.html" "$APP_DIR/welcome.html"
 install -m 0644 "$DESKTOP_DIR/nexus-files.py" "$APP_DIR/nexus-files.py"
 install -m 0644 "$DESKTOP_DIR/nexus-dock.py" "$APP_DIR/nexus-dock.py"
+install -m 0644 "$DESKTOP_DIR/nexus-login-preview.html" "$APP_DIR/nexus-login-preview.html"
 cat > "$USER_APPS/nexus-welcome.desktop" <<DESKTOP
 [Desktop Entry]
 Version=1.0
@@ -135,8 +136,20 @@ xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/image-path \
   2>/dev/null || true
 
 echo
-echo "NEXUS OS Prototype 0.6 quedó aplicado al usuario actual."
-echo "Buscá NEXUS Dock y NEXUS Files en Aplicaciones si Tkinter está disponible."
+cat > "$USER_APPS/nexus-login-preview.desktop" <<DESKTOP
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=NEXUS - Vista previa de inicio de sesión
+Comment=Ver el concepto visual de inicio de sesión NEXUS
+Exec=xdg-open "$APP_DIR/nexus-login-preview.html"
+Icon=system-lock-screen
+Terminal=false
+Categories=Utility;
+DESKTOP
+
+echo "NEXUS OS Prototype 0.7 quedó aplicado al usuario actual."
+echo "Buscá NEXUS Dock, NEXUS Files y NEXUS - Vista previa de inicio de sesión en Aplicaciones si Tkinter está disponible."
 echo "El selector de ventanas del Dock requiere wmctrl; el resto de los accesos funciona sin él."
 echo "El panel original de XFCE no se modifica."
 echo "Si algún cambio visual no aparece, cerrá sesión y volvé a entrar."
