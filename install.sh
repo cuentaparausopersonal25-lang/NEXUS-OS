@@ -13,7 +13,7 @@ if ! command -v xfconf-query >/dev/null 2>&1 || ! command -v xfce4-popup-applica
   echo "No se detectó el entorno XFCE completo. Este prototipo requiere Ubuntu 24.04 con XFCE y su menú de aplicaciones."
   exit 1
 fi
-for required in "$ASSET_DIR/nexus-wallpaper.svg" "$CONFIG_DIR/gtk-3.0/gtk.css" "$DESKTOP_DIR/welcome.html" "$DESKTOP_DIR/nexus-menu.desktop" "$DESKTOP_DIR/nexus-files.py"; do
+for required in "$ASSET_DIR/nexus-wallpaper.svg" "$CONFIG_DIR/gtk-3.0/gtk.css" "$DESKTOP_DIR/welcome.html" "$DESKTOP_DIR/nexus-menu.desktop" "$DESKTOP_DIR/nexus-files.py" "$DESKTOP_DIR/nexus-dock.py"; do
   if [[ ! -s "$required" ]]; then
     echo "Falta un archivo necesario: $required"
     exit 1
@@ -40,6 +40,7 @@ install -m 0644 "$CONFIG_DIR/gtk-3.0/gtk.css" "$HOME/.config/gtk-3.0/gtk.css"
 echo "[2/4] Instalando centro de bienvenida y NEXUS Files..."
 install -m 0644 "$DESKTOP_DIR/welcome.html" "$APP_DIR/welcome.html"
 install -m 0644 "$DESKTOP_DIR/nexus-files.py" "$APP_DIR/nexus-files.py"
+install -m 0644 "$DESKTOP_DIR/nexus-dock.py" "$APP_DIR/nexus-dock.py"
 cat > "$USER_APPS/nexus-welcome.desktop" <<DESKTOP
 [Desktop Entry]
 Version=1.0
@@ -77,7 +78,18 @@ Icon=system-file-manager
 Terminal=false
 Categories=Utility;FileManager;
 DESKTOP
-  echo "NEXUS Files: interfaz propia disponible (Tkinter detectado)."
+  cat > "$USER_APPS/nexus-dock.desktop" <<DESKTOP
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=NEXUS Dock
+Comment=Barra NEXUS con accesos y selector de ventanas
+Exec=python3 "$APP_DIR/nexus-dock.py"
+Icon=preferences-desktop
+Terminal=false
+Categories=Utility;
+DESKTOP
+  echo "NEXUS Files y NEXUS Dock disponibles (Tkinter detectado)."
 else
   cat > "$USER_APPS/nexus-files.desktop" <<'DESKTOP'
 [Desktop Entry]
@@ -90,7 +102,8 @@ Icon=system-file-manager
 Terminal=false
 Categories=Utility;FileManager;
 DESKTOP
-  echo "Tkinter no está instalado: se usará Thunar como alternativa. No se instalaron paquetes."
+  rm -f "$USER_APPS/nexus-dock.desktop"
+  echo "Tkinter no está instalado: se usará Thunar y no se creará NEXUS Dock. No se instalaron paquetes."
 fi
 
 cat > "$USER_APPS/nexus-settings.desktop" <<'DESKTOP'
@@ -122,7 +135,8 @@ xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/image-path \
   2>/dev/null || true
 
 echo
-echo "NEXUS OS Prototype 0.5 quedó aplicado al usuario actual."
-echo "Buscá NEXUS Files (o NEXUS - Archivos) en Aplicaciones."
-echo "También tenés accesos NEXUS para Bienvenida, Menú, Configuración y Terminal."
+echo "NEXUS OS Prototype 0.6 quedó aplicado al usuario actual."
+echo "Buscá NEXUS Dock y NEXUS Files en Aplicaciones si Tkinter está disponible."
+echo "El selector de ventanas del Dock requiere wmctrl; el resto de los accesos funciona sin él."
+echo "El panel original de XFCE no se modifica."
 echo "Si algún cambio visual no aparece, cerrá sesión y volvé a entrar."
