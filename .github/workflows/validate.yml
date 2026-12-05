@@ -17,8 +17,9 @@ jobs:
           python3 - <<'PY'
           import ast
           from pathlib import Path
-          ast.parse(Path("desktop/nexus-files.py").read_text(encoding="utf-8"))
-          print("NEXUS Files Python syntax OK")
+          for filename in ("desktop/nexus-files.py", "desktop/nexus-dock.py"):
+              ast.parse(Path(filename).read_text(encoding="utf-8"))
+              print(filename + " syntax OK")
           PY
       - name: Check required files
         run: |
@@ -30,6 +31,7 @@ jobs:
           test -s desktop/welcome.html
           test -s desktop/nexus-menu.desktop
           test -s desktop/nexus-files.py
+          test -s desktop/nexus-dock.py
       - name: Check SVG is well-formed
         run: |
           python3 - <<'PY'
@@ -37,11 +39,12 @@ jobs:
           ET.parse("assets/nexus-wallpaper.svg")
           print("SVG OK")
           PY
-      - name: Check launchers and installer integration
+      - name: Check launcher integration
         run: |
           grep -q "xfce4-popup-applicationsmenu" install.sh
           grep -q "Exec=thunar" install.sh
           grep -q "Exec=xfce4-settings-manager" install.sh
           grep -q "Exec=xfce4-terminal" install.sh
-          grep -q "python3.*nexus-files.py" install.sh
+          grep -q "nexus-dock.py" install.sh
+          grep -q "wmctrl" desktop/nexus-dock.py
           grep -q "NEXUS Files" desktop/nexus-files.py
