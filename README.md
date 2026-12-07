@@ -47,8 +47,11 @@
 - El Dock solo consulta ventanas mientras está abierto; no instala servicios ni se inicia automáticamente.
 - El panel original de XFCE no se reemplaza ni se sobrescribe.
 
+## Campaña de 100 actualizaciones
+El archivo [ROADMAP-100.md](ROADMAP-100.md) contiene 100 objetivos organizados por áreas. Las casillas indican trabajo pendiente y solo deben marcarse cuando exista implementación y validación.
+
 ## Estado real
-Esta versión personaliza XFCE y agrega pequeñas aplicaciones de escritorio. **No es todavía una ISO booteable ni un sistema operativo independiente**. El menú y el panel del sistema siguen siendo los de XFCE. No instala un kernel propio, no reemplaza Windows y no modifica particiones.
+La versión 2.0 incorpora NEXUS Hub, un lanzador central con búsqueda y filtros, además de personalizar XFCE y agregar pequeñas aplicaciones de escritorio. **No es todavía una ISO booteable ni un sistema operativo independiente**. El menú y el panel del sistema siguen siendo los de XFCE. No instala un kernel propio, no reemplaza Windows y no modifica particiones.
 
 ## Requisitos
 - Ubuntu 24.04 de 64 bits con XFCE completo.
