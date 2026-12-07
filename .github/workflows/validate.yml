@@ -12,6 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check shell syntax
         run: bash -n install.sh
+          bash -n packaging/build-deb.sh
       - name: Check Python syntax
         run: |
           python3 - <<'PY'
@@ -24,6 +25,9 @@ jobs:
       - name: Check required files
         run: |
           test -s README.md
+          test -s packaging/build-deb.sh
+          test -s packaging/README.md
+          test -s .github/workflows/build-package.yml
           test -s ROADMAP-100.md
           test -s install.sh
           test -s assets/nexus-wallpaper.svg
@@ -98,6 +102,8 @@ jobs:
           grep -q "NEXUS Calculator" desktop/nexus-calculator.py
           grep -q "NEXUS Calendar" desktop/nexus-calendar.py
           grep -q "NEXUS Processes" desktop/nexus-processes.py
+          grep -q "dpkg-deb" packaging/build-deb.sh
+          grep -q "nexus-setup.desktop" packaging/build-deb.sh
           python3 - <<'PY'
           from pathlib import Path
           lines = [line for line in Path("ROADMAP-100.md").read_text(encoding="utf-8").splitlines() if line.startswith("- [ ] ") and line[6:9].isdigit()]
