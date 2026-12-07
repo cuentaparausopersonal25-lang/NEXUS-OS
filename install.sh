@@ -174,7 +174,7 @@ Icon=system-file-manager
 Terminal=false
 Categories=Utility;FileManager;
 DESKTOP
-  rm -f "$USER_APPS/nexus-dock.desktop" "$USER_APPS/nexus-control-center.desktop"
+  rm -f "$USER_APPS/nexus-dock.desktop" "$USER_APPS/nexus-control-center.desktop" "$USER_APPS/nexus-system-monitor.desktop"
   echo "Tkinter no está instalado: se usará Thunar y no se crearán las aplicaciones Tkinter."
 fi
 
