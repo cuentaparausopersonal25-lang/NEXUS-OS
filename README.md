@@ -1,6 +1,9 @@
-# NEXUS OS — prototipo 1.2
+# NEXUS OS — prototipo 1.3
 
 **NEXUS OS** es un prototipo de distribución Linux ligera basado en Ubuntu 24.04 LTS y XFCE.
+
+## Novedades de 1.3
+- **NEXUS Files 2.0**, explorador mejorado con accesos laterales a carpetas frecuentes, selector Lista/Cuadrícula, búsqueda local, apertura de archivos, creación de carpetas e información detallada del elemento seleccionado.
 
 ## Novedades de 1.2
 - **NEXUS Personalization**, panel para elegir cuatro paletas de color y tres fondos SVG. Aplica cambios GTK y fondo XFCE en el usuario actual, sin permisos root. Guarda una copia de seguridad del tema GTK anterior si existe.
@@ -13,7 +16,7 @@
 - **NEXUS System Monitor**, panel local con uso de CPU, memoria RAM, almacenamiento raíz, arquitectura, kernel y entorno de escritorio. Actualiza cada dos segundos solo mientras está abierto; no ejecuta servicios en segundo plano.
 - Tema GTK 3 oscuro azul/violeta y fondo NEXUS.
 - Centro de bienvenida local y acceso al menú nativo de XFCE.
-- **NEXUS Files**, explorador liviano opcional hecho con Python + Tkinter.
+- **NEXUS Files**, explorador liviano opcional hecho con Python + Tkinter, con favoritos, vistas y panel de información.
 - **NEXUS Control Center**, panel local para abrir ajustes de apariencia, pantalla, teclado, sonido, archivos y terminal, y consultar datos básicos del equipo.
 - **NEXUS Login Preview**, maqueta visual local de la futura pantalla de inicio de sesión. No autentica usuarios ni modifica LightDM/GDM.
 - **NEXUS Dock**, barra independiente con accesos a Archivos, Bienvenida, Configuración y Terminal.
@@ -42,7 +45,7 @@ chmod +x install.sh
 ./install.sh
 ```
 3. Confirmá con `s`.
-4. Buscá **NEXUS Dock** en Aplicaciones. Si Tkinter no está disponible, el acceso no se crea.
+4. Buscá **NEXUS Files** y **NEXUS Dock** en Aplicaciones. Si Tkinter no está disponible, el acceso no se crea.
 
 El instalador copia archivos a tu carpeta personal, crea accesos locales y cambia el fondo XFCE. No instala paquetes durante la configuración. NEXUS App Center puede instalar los paquetes seleccionados únicamente tras confirmación y autorización del sistema. No modifica particiones.
 
