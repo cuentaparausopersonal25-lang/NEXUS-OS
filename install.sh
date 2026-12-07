@@ -175,7 +175,7 @@ Icon=utilities-system-monitor
 Terminal=false
 Categories=System;Monitor;
 DESKTOP
-  cat > "$USER_APPS/nexus-hub.desktop" "$USER_APPS/nexus-calculator.desktop" "$USER_APPS/nexus-calendar.desktop" "$USER_APPS/nexus-processes.desktop" <<DESKTOP
+  cat > "$USER_APPS/nexus-hub.desktop" <<DESKTOP
 [Desktop Entry]
 Version=1.0
 Type=Application
@@ -309,7 +309,7 @@ Icon=battery
 Terminal=false
 Categories=System;Monitor;
 DESKTOP
-  cat > "$USER_APPS/nexus-network.desktop" "$USER_APPS/nexus-hub.desktop" "$USER_APPS/nexus-calculator.desktop" "$USER_APPS/nexus-calendar.desktop" "$USER_APPS/nexus-processes.desktop" <<DESKTOP
+  cat > "$USER_APPS/nexus-network.desktop" <<DESKTOP
 [Desktop Entry]
 Version=1.0
 Type=Application
@@ -344,7 +344,7 @@ Icon=system-file-manager
 Terminal=false
 Categories=Utility;FileManager;
 DESKTOP
-  rm -f "$USER_APPS/nexus-dock.desktop" "$USER_APPS/nexus-control-center.desktop" "$USER_APPS/nexus-system-monitor.desktop" "$USER_APPS/nexus-diagnostics.desktop" "$USER_APPS/nexus-app-center.desktop" "$USER_APPS/nexus-security-center.desktop" "$USER_APPS/nexus-notifications.desktop" "$USER_APPS/nexus-notes.desktop" "$USER_APPS/nexus-backup.desktop" "$USER_APPS/nexus-power.desktop" "$USER_APPS/nexus-network.desktop"
+  rm -f "$USER_APPS/nexus-dock.desktop" "$USER_APPS/nexus-control-center.desktop" "$USER_APPS/nexus-system-monitor.desktop" "$USER_APPS/nexus-diagnostics.desktop" "$USER_APPS/nexus-app-center.desktop" "$USER_APPS/nexus-security-center.desktop" "$USER_APPS/nexus-notifications.desktop" "$USER_APPS/nexus-notes.desktop" "$USER_APPS/nexus-backup.desktop" "$USER_APPS/nexus-power.desktop" "$USER_APPS/nexus-network.desktop" "$USER_APPS/nexus-hub.desktop" "$USER_APPS/nexus-calculator.desktop" "$USER_APPS/nexus-calendar.desktop" "$USER_APPS/nexus-processes.desktop"
   echo "Tkinter no está instalado: se usará Thunar y no se crearán las aplicaciones Tkinter."
 fi
 
