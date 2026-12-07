@@ -63,7 +63,7 @@ chmod +x install.sh
 ./install.sh
 ```
 3. Confirmá con `s`.
-4. Buscá **NEXUS Files** y **NEXUS Dock** en Aplicaciones. Si Tkinter no está disponible, el acceso no se crea.
+4. Buscá **NEXUS Files**, **NEXUS Notes**, **NEXUS Backup**, **NEXUS Power** y las demás herramientas en Aplicaciones. Si Tkinter no está disponible, el acceso no se crea.
 
 El instalador copia archivos a tu carpeta personal, crea accesos locales y cambia el fondo XFCE. No instala paquetes durante la configuración. NEXUS App Center puede instalar los paquetes seleccionados únicamente tras confirmación y autorización del sistema. No modifica particiones.
 
