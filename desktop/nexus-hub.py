@@ -22,6 +22,9 @@ APPS = [
     ("Copias de seguridad", "nexus-backup.py", "Crear y verificar archivos ZIP", "Productividad"),
     ("Notificaciones", "nexus-notifications.py", "Bandeja local de avisos", "Productividad"),
     ("Dock", "nexus-dock.py", "Barra de accesos rápidos", "Escritorio"),
+    ("Calculadora", "nexus-calculator.py", "Operaciones aritméticas básicas", "Productividad"),
+    ("Calendario", "nexus-calendar.py", "Calendario mensual sin conexión", "Productividad"),
+    ("Procesos", "nexus-processes.py", "Lista de procesos en solo lectura", "Sistema"),
 ]
 
 class Hub:
@@ -67,7 +70,7 @@ class Hub:
         self.cards.bind("<Configure>", lambda _: self.canvas.configure(scrollregion=self.canvas.bbox("all")))
         self.canvas.bind("<Configure>", lambda e: self.canvas.itemconfigure(self.window, width=e.width))
         self.root.bind("<Control-f>", lambda _: self.focus_search())
-        footer = tk.Label(self.root, text="NEXUS OS 2.0 · Aplicaciones locales · Bajo consumo · Sin servicios en segundo plano",
+        footer = tk.Label(self.root, text="NEXUS OS 2.1 · Aplicaciones locales · Bajo consumo · Sin servicios en segundo plano",
                           bg=BG, fg=MUTED, font=("Segoe UI", 9))
         footer.pack(fill="x", padx=24, pady=10)
 
