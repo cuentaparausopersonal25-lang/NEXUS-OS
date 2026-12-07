@@ -27,10 +27,15 @@ class Backup:
         target=filedialog.asksaveasfilename(title="Guardar copia ZIP",defaultextension=".zip",initialfile=f"nexus-backup-{datetime.now():%Y%m%d-%H%M}.zip",filetypes=[("Archivo ZIP","*.zip")])
         if not target:return
         count=0
+        destination=Path(target).resolve()
         try:
             with zipfile.ZipFile(target,"w",compression=zipfile.ZIP_DEFLATED) as archive:
                 for path in src.rglob("*"):
                     if path.is_symlink() or not path.is_file():continue
+                    try:
+                        if path.resolve()==destination:continue
+                    except OSError:
+                        continue
                     try:
                         archive.write(path,path.relative_to(src.parent))
                         count+=1
