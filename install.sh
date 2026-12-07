@@ -28,7 +28,11 @@ for required in \
   "$DESKTOP_DIR/nexus-app-center.py" \
   "$DESKTOP_DIR/nexus-personalization.py" \
   "$DESKTOP_DIR/nexus-security-center.py" \
-  "$DESKTOP_DIR/nexus-notifications.py"; do
+  "$DESKTOP_DIR/nexus-notifications.py" \
+  "$DESKTOP_DIR/nexus-notes.py" \
+  "$DESKTOP_DIR/nexus-backup.py" \
+  "$DESKTOP_DIR/nexus-power.py" \
+  "$DESKTOP_DIR/nexus-network.py"; do
   if [[ ! -s "$required" ]]; then
     echo "Falta un archivo necesario: $required"
     exit 1
@@ -64,6 +68,10 @@ install -m 0644 "$DESKTOP_DIR/nexus-app-center.py" "$APP_DIR/nexus-app-center.py
 install -m 0644 "$DESKTOP_DIR/nexus-personalization.py" "$APP_DIR/nexus-personalization.py"
 install -m 0644 "$DESKTOP_DIR/nexus-security-center.py" "$APP_DIR/nexus-security-center.py"
 install -m 0644 "$DESKTOP_DIR/nexus-notifications.py" "$APP_DIR/nexus-notifications.py"
+install -m 0644 "$DESKTOP_DIR/nexus-notes.py" "$APP_DIR/nexus-notes.py"
+install -m 0644 "$DESKTOP_DIR/nexus-backup.py" "$APP_DIR/nexus-backup.py"
+install -m 0644 "$DESKTOP_DIR/nexus-power.py" "$APP_DIR/nexus-power.py"
+install -m 0644 "$DESKTOP_DIR/nexus-network.py" "$APP_DIR/nexus-network.py"
 
 cat > "$USER_APPS/nexus-welcome.desktop" <<DESKTOP
 [Desktop Entry]
@@ -216,6 +224,50 @@ Icon=security-high
 Terminal=false
 Categories=System;Security;
 DESKTOP
+  cat > "$USER_APPS/nexus-notes.desktop" <<DESKTOP
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=NEXUS Notes
+Comment=Notas locales ligeras
+Exec=python3 "$APP_DIR/nexus-notes.py"
+Icon=accessories-text-editor
+Terminal=false
+Categories=Utility;
+DESKTOP
+  cat > "$USER_APPS/nexus-backup.desktop" <<DESKTOP
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=NEXUS Backup
+Comment=Crear y verificar copias ZIP
+Exec=python3 "$APP_DIR/nexus-backup.py"
+Icon=drive-harddisk
+Terminal=false
+Categories=Utility;Archiving;
+DESKTOP
+  cat > "$USER_APPS/nexus-power.desktop" <<DESKTOP
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=NEXUS Power
+Comment=Consultar información de batería y energía
+Exec=python3 "$APP_DIR/nexus-power.py"
+Icon=battery
+Terminal=false
+Categories=System;Monitor;
+DESKTOP
+  cat > "$USER_APPS/nexus-network.desktop" <<DESKTOP
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=NEXUS Network
+Comment=Diagnóstico local de red
+Exec=python3 "$APP_DIR/nexus-network.py"
+Icon=network-workgroup
+Terminal=false
+Categories=System;Network;
+DESKTOP
   cat > "$USER_APPS/nexus-app-center.desktop" <<DESKTOP
 [Desktop Entry]
 Version=1.0
@@ -240,7 +292,7 @@ Icon=system-file-manager
 Terminal=false
 Categories=Utility;FileManager;
 DESKTOP
-  rm -f "$USER_APPS/nexus-dock.desktop" "$USER_APPS/nexus-control-center.desktop" "$USER_APPS/nexus-system-monitor.desktop" "$USER_APPS/nexus-diagnostics.desktop" "$USER_APPS/nexus-app-center.desktop" "$USER_APPS/nexus-security-center.desktop" "$USER_APPS/nexus-notifications.desktop"
+  rm -f "$USER_APPS/nexus-dock.desktop" "$USER_APPS/nexus-control-center.desktop" "$USER_APPS/nexus-system-monitor.desktop" "$USER_APPS/nexus-diagnostics.desktop" "$USER_APPS/nexus-app-center.desktop" "$USER_APPS/nexus-security-center.desktop" "$USER_APPS/nexus-notifications.desktop" "$USER_APPS/nexus-notes.desktop" "$USER_APPS/nexus-backup.desktop" "$USER_APPS/nexus-power.desktop" "$USER_APPS/nexus-network.desktop"
   echo "Tkinter no está instalado: se usará Thunar y no se crearán las aplicaciones Tkinter."
 fi
 
@@ -251,7 +303,7 @@ xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/image-path \
 
 echo "[4/4] Finalizando..."
 echo
-echo "NEXUS OS Prototype 1.5 quedó aplicado al usuario actual."
+echo "NEXUS OS Prototype 1.9 quedó aplicado al usuario actual."
 echo "Buscá las aplicaciones NEXUS en el menú de XFCE."
 echo "El selector de ventanas del Dock requiere wmctrl; el resto funciona sin él."
 echo "System Monitor actualiza CPU, RAM y disco mientras la ventana permanece abierta."
@@ -260,5 +312,8 @@ echo "App Center instala paquetes solo tras confirmación y autorización del si
 echo "Personalization aplica temas y fondos en el usuario actual."
 echo "Security Center realiza comprobaciones locales de solo lectura."
 echo "Notifications Center guarda avisos localmente; no intercepta avisos del sistema."
+echo "Notes guarda notas locales en el perfil del usuario."
+echo "Backup crea y verifica archivos ZIP sin borrar originales."
+echo "Power y Network muestran información local en modo lectura."
 echo "El panel original de XFCE no se modifica."
 echo "Si algún cambio visual no aparece, cerrá sesión y volvé a entrar."
