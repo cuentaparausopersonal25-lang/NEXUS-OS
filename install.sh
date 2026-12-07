@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-SCRIPT_DIR="$(cd -- "$(dirname -- "\${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_DIR="$SCRIPT_DIR/config"
 ASSET_DIR="$SCRIPT_DIR/assets"
 DESKTOP_DIR="$SCRIPT_DIR/desktop"
 
-if [[ "\${EUID}" -eq 0 ]]; then
+if [[ "${EUID}" -eq 0 ]]; then
   echo "No ejecutes este instalador como root. Usá tu usuario normal."
   exit 1
 fi
@@ -22,7 +22,8 @@ for required in \
   "$DESKTOP_DIR/nexus-files.py" \
   "$DESKTOP_DIR/nexus-dock.py" \
   "$DESKTOP_DIR/nexus-login-preview.html" \
-  "$DESKTOP_DIR/nexus-control-center.py"; do
+  "$DESKTOP_DIR/nexus-control-center.py" \\
+  "$DESKTOP_DIR/nexus-system-monitor.py"; do
   if [[ ! -s "$required" ]]; then
     echo "Falta un archivo necesario: $required"
     exit 1
@@ -51,7 +52,7 @@ install -m 0644 "$DESKTOP_DIR/welcome.html" "$APP_DIR/welcome.html"
 install -m 0644 "$DESKTOP_DIR/nexus-files.py" "$APP_DIR/nexus-files.py"
 install -m 0644 "$DESKTOP_DIR/nexus-dock.py" "$APP_DIR/nexus-dock.py"
 install -m 0644 "$DESKTOP_DIR/nexus-login-preview.html" "$APP_DIR/nexus-login-preview.html"
-install -m 0644 "$DESKTOP_DIR/nexus-control-center.py" "$APP_DIR/nexus-control-center.py"
+install -m 0644 "$DESKTOP_DIR/nexus-control-center.py" "$APP_DIR/nexus-control-center.py"\ninstall -m 0644 "$DESKTOP_DIR/nexus-system-monitor.py" "$APP_DIR/nexus-system-monitor.py"
 
 cat > "$USER_APPS/nexus-welcome.desktop" <<DESKTOP
 [Desktop Entry]
@@ -149,7 +150,18 @@ Icon=preferences-system
 Terminal=false
 Categories=Settings;Utility;
 DESKTOP
-  echo "NEXUS Files, Dock y Control Center disponibles (Tkinter detectado)."
+  cat > "$USER_APPS/nexus-system-monitor.desktop" <<DESKTOP
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=NEXUS System Monitor
+Comment=Consultar CPU, memoria y almacenamiento
+Exec=python3 "$APP_DIR/nexus-system-monitor.py"
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;
+DESKTOP
+  echo "NEXUS Files, Dock, Control Center y System Monitor disponibles (Tkinter detectado)."
 else
   cat > "$USER_APPS/nexus-files.desktop" <<'DESKTOP'
 [Desktop Entry]
@@ -173,8 +185,8 @@ xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/image-path \
 
 echo "[4/4] Finalizando..."
 echo
-echo "NEXUS OS Prototype 0.8 quedó aplicado al usuario actual."
+echo "NEXUS OS Prototype 0.9 quedó aplicado al usuario actual."
 echo "Buscá las aplicaciones NEXUS en el menú de XFCE."
-echo "El selector de ventanas del Dock requiere wmctrl; el resto funciona sin él."
+echo "El selector de ventanas del Dock requiere wmctrl; el resto funciona sin él.\nSystem Monitor actualiza CPU, RAM y disco mientras la ventana permanece abierta."
 echo "El panel original de XFCE no se modifica."
 echo "Si algún cambio visual no aparece, cerrá sesión y volvé a entrar."
