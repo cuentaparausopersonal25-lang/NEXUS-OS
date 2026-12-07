@@ -68,3 +68,5 @@ jobs:
           grep -q "NEXUS Diagnostics" desktop/nexus-diagnostics.py
           grep -q "nexus-personalization.py" install.sh
           grep -q "NEXUS Personalization" desktop/nexus-personalization.py
+          grep -q "nexus-security-center.py" install.sh
+          grep -q "NEXUS Security Center" desktop/nexus-security-center.py
