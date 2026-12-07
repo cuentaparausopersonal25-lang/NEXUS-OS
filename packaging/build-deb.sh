@@ -20,6 +20,7 @@ Description: NEXUS OS desktop layer for Ubuntu 24.04 XFCE
  built on top of Ubuntu 24.04 LTS and XFCE.
 CONTROL
 cp -a "$ROOT/install.sh" "$ROOT/README.md" "$ROOT/assets" "$ROOT/config" "$ROOT/desktop" "$PKG/opt/nexus-os/"
+chmod 0755 "$PKG/opt/nexus-os/install.sh"
 cat > "$PKG/usr/share/applications/nexus-setup.desktop" <<'DESKTOP'
 [Desktop Entry]
 Version=1.0
