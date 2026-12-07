@@ -1,6 +1,9 @@
-# NEXUS OS — prototipo 1.1
+# NEXUS OS — prototipo 1.2
 
 **NEXUS OS** es un prototipo de distribución Linux ligera basado en Ubuntu 24.04 LTS y XFCE.
+
+## Novedades de 1.2
+- **NEXUS Personalization**, panel para elegir cuatro paletas de color y tres fondos SVG. Aplica cambios GTK y fondo XFCE en el usuario actual, sin permisos root. Guarda una copia de seguridad del tema GTK anterior si existe.
 
 ## Novedades de 1.1
 - **NEXUS App Center**, catálogo curado con búsqueda, categorías y detección de paquetes instalados. Las instalaciones se ejecutan únicamente tras confirmación explícita y autorización del sistema con `pkexec` + APT. Requiere conexión y repositorios APT configurados.
@@ -25,7 +28,7 @@ Esta versión personaliza XFCE y agrega pequeñas aplicaciones de escritorio. **
 ## Requisitos
 - Ubuntu 24.04 de 64 bits con XFCE completo.
 - `xfconf-query` y `xfce4-popup-applicationsmenu`.
-- Python 3 y Tkinter para NEXUS Files, NEXUS Dock, NEXUS Control Center, NEXUS System Monitor, NEXUS Diagnostics y NEXUS App Center.
+- Python 3 y Tkinter para NEXUS Files, NEXUS Dock, NEXUS Control Center, NEXUS System Monitor, NEXUS Diagnostics, NEXUS App Center y NEXUS Personalization.
 - `wmctrl` opcional para el selector de ventanas.
 - Usuario normal (no root).
 
@@ -50,6 +53,7 @@ El instalador copia archivos a tu carpeta personal, crea accesos locales y cambi
 - `desktop/nexus-system-monitor.py`: monitor local de CPU, RAM, disco y sistema.
 - `desktop/nexus-diagnostics.py`: comprobaciones locales de solo lectura.
 - `desktop/nexus-app-center.py`: catálogo curado de aplicaciones e instalación APT confirmada.
+- `desktop/nexus-personalization.py`: paletas GTK y fondos para XFCE.
 - `desktop/nexus-login-preview.html`: concepto visual de inicio de sesión, sin autenticación.
 - `desktop/nexus-dock.py`: barra de accesos y selector opcional de ventanas.
 - `desktop/welcome.html`: centro de bienvenida.
