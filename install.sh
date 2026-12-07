@@ -22,7 +22,7 @@ for required in \
   "$DESKTOP_DIR/nexus-files.py" \
   "$DESKTOP_DIR/nexus-dock.py" \
   "$DESKTOP_DIR/nexus-login-preview.html" \
-  "$DESKTOP_DIR/nexus-control-center.py" \\
+  "$DESKTOP_DIR/nexus-control-center.py" \
   "$DESKTOP_DIR/nexus-system-monitor.py"; do
   if [[ ! -s "$required" ]]; then
     echo "Falta un archivo necesario: $required"
