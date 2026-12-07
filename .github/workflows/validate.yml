@@ -17,7 +17,7 @@ jobs:
           python3 - <<'PY'
           import ast
           from pathlib import Path
-          for filename in ("desktop/nexus-files.py", "desktop/nexus-dock.py", "desktop/nexus-control-center.py", "desktop/nexus-system-monitor.py", "desktop/nexus-diagnostics.py", "desktop/nexus-app-center.py", "desktop/nexus-personalization.py", "desktop/nexus-security-center.py", "desktop/nexus-notifications.py", "desktop/nexus-notes.py", "desktop/nexus-backup.py", "desktop/nexus-power.py", "desktop/nexus-network.py", "desktop/nexus-hub.py"):
+          for filename in ("desktop/nexus-files.py", "desktop/nexus-dock.py", "desktop/nexus-control-center.py", "desktop/nexus-system-monitor.py", "desktop/nexus-diagnostics.py", "desktop/nexus-app-center.py", "desktop/nexus-personalization.py", "desktop/nexus-security-center.py", "desktop/nexus-notifications.py", "desktop/nexus-notes.py", "desktop/nexus-backup.py", "desktop/nexus-power.py", "desktop/nexus-network.py", "desktop/nexus-hub.py", "desktop/nexus-calculator.py", "desktop/nexus-calendar.py", "desktop/nexus-processes.py"):
               ast.parse(Path(filename).read_text(encoding="utf-8"))
               print(filename + " syntax OK")
           PY
@@ -46,6 +46,9 @@ jobs:
           test -s desktop/nexus-power.py
           test -s desktop/nexus-network.py
           test -s desktop/nexus-hub.py
+          test -s desktop/nexus-calculator.py
+          test -s desktop/nexus-calendar.py
+          test -s desktop/nexus-processes.py
       - name: Check SVG is well-formed
         run: |
           python3 - <<'PY'
@@ -89,6 +92,12 @@ jobs:
           grep -q "NEXUS Network" desktop/nexus-network.py
           grep -q "nexus-hub.py" install.sh
           grep -q "NEXUS Hub" desktop/nexus-hub.py
+          grep -q "nexus-calculator.py" install.sh
+          grep -q "nexus-calendar.py" install.sh
+          grep -q "nexus-processes.py" install.sh
+          grep -q "NEXUS Calculator" desktop/nexus-calculator.py
+          grep -q "NEXUS Calendar" desktop/nexus-calendar.py
+          grep -q "NEXUS Processes" desktop/nexus-processes.py
           python3 - <<'PY'
           from pathlib import Path
           lines = [line for line in Path("ROADMAP-100.md").read_text(encoding="utf-8").splitlines() if line.startswith("- [ ] ") and line[6:9].isdigit()]
