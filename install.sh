@@ -355,7 +355,7 @@ xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/image-path \
 
 echo "[4/4] Finalizando..."
 echo
-echo "NEXUS OS Prototype 2.1 quedó aplicado al usuario actual."
+echo "NEXUS OS 2.2 quedó aplicado al usuario actual."
 echo "Buscá las aplicaciones NEXUS en el menú de XFCE."
 echo "El selector de ventanas del Dock requiere wmctrl; el resto funciona sin él."
 echo "System Monitor actualiza CPU, RAM y disco mientras la ventana permanece abierta."
