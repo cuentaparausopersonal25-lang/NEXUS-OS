@@ -54,6 +54,9 @@ jobs:
           grep -q "nexus-dock.py" install.sh
           grep -q "wmctrl" desktop/nexus-dock.py
           grep -q "NEXUS Files" desktop/nexus-files.py
+          grep -q "FAVORITOS" desktop/nexus-files.py
+          grep -q "Cuadrícula" desktop/nexus-files.py
+          grep -q "show_selected_info" desktop/nexus-files.py
           grep -q "Vista de demostración" desktop/nexus-login-preview.html
           grep -q "nexus-login-preview.html" install.sh
           grep -q "nexus-control-center.py" install.sh
