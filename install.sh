@@ -23,7 +23,8 @@ for required in \
   "$DESKTOP_DIR/nexus-dock.py" \
   "$DESKTOP_DIR/nexus-login-preview.html" \
   "$DESKTOP_DIR/nexus-control-center.py" \
-  "$DESKTOP_DIR/nexus-system-monitor.py"; do
+  "$DESKTOP_DIR/nexus-system-monitor.py" \
+  "$DESKTOP_DIR/nexus-diagnostics.py"; do
   if [[ ! -s "$required" ]]; then
     echo "Falta un archivo necesario: $required"
     exit 1
@@ -53,6 +54,7 @@ install -m 0644 "$DESKTOP_DIR/nexus-files.py" "$APP_DIR/nexus-files.py"
 install -m 0644 "$DESKTOP_DIR/nexus-dock.py" "$APP_DIR/nexus-dock.py"
 install -m 0644 "$DESKTOP_DIR/nexus-login-preview.html" "$APP_DIR/nexus-login-preview.html"
 install -m 0644 "$DESKTOP_DIR/nexus-control-center.py" "$APP_DIR/nexus-control-center.py"\ninstall -m 0644 "$DESKTOP_DIR/nexus-system-monitor.py" "$APP_DIR/nexus-system-monitor.py"
+install -m 0644 "$DESKTOP_DIR/nexus-diagnostics.py" "$APP_DIR/nexus-diagnostics.py"
 
 cat > "$USER_APPS/nexus-welcome.desktop" <<DESKTOP
 [Desktop Entry]
@@ -161,7 +163,18 @@ Icon=utilities-system-monitor
 Terminal=false
 Categories=System;Monitor;
 DESKTOP
-  echo "NEXUS Files, Dock, Control Center y System Monitor disponibles (Tkinter detectado)."
+  cat > "$USER_APPS/nexus-diagnostics.desktop" <<DESKTOP
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=NEXUS Diagnostics
+Comment=Comprobar componentes y recursos del sistema
+Exec=python3 "$APP_DIR/nexus-diagnostics.py"
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Utility;
+DESKTOP
+  echo "NEXUS Files, Dock, Control Center, System Monitor y Diagnostics disponibles (Tkinter detectado)."
 else
   cat > "$USER_APPS/nexus-files.desktop" <<'DESKTOP'
 [Desktop Entry]
@@ -185,7 +198,7 @@ xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/image-path \
 
 echo "[4/4] Finalizando..."
 echo
-echo "NEXUS OS Prototype 0.9 quedó aplicado al usuario actual."
+echo "NEXUS OS Prototype 1.0 quedó aplicado al usuario actual."
 echo "Buscá las aplicaciones NEXUS en el menú de XFCE."
 echo "El selector de ventanas del Dock requiere wmctrl; el resto funciona sin él.\nSystem Monitor actualiza CPU, RAM y disco mientras la ventana permanece abierta."
 echo "El panel original de XFCE no se modifica."
