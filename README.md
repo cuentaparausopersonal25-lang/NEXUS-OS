@@ -3,6 +3,7 @@
 **NEXUS OS** es un prototipo de distribución Linux ligera basado en Ubuntu 24.04 LTS y XFCE.
 
 ## Novedades de 0.9
+- **NEXUS System Monitor**, panel local con uso de CPU, memoria RAM, almacenamiento raíz, arquitectura, kernel y entorno de escritorio. Actualiza cada dos segundos solo mientras está abierto; no ejecuta servicios en segundo plano.
 - Tema GTK 3 oscuro azul/violeta y fondo NEXUS.
 - Centro de bienvenida local y acceso al menú nativo de XFCE.
 - **NEXUS Files**, explorador liviano opcional hecho con Python + Tkinter.
