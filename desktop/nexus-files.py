@@ -20,6 +20,7 @@ class NexusFiles:
         self.root = root
         self.current = HOME
         self.search = tk.StringVar()
+        self.view_mode = tk.StringVar(value="Lista")
         self.root.title("NEXUS Files")
         self.root.geometry("900x610")
         self.root.minsize(620, 420)
