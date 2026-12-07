@@ -17,7 +17,7 @@ jobs:
           python3 - <<'PY'
           import ast
           from pathlib import Path
-          for filename in ("desktop/nexus-files.py", "desktop/nexus-dock.py", "desktop/nexus-control-center.py", "desktop/nexus-system-monitor.py", "desktop/nexus-diagnostics.py", "desktop/nexus-app-center.py", "desktop/nexus-personalization.py", "desktop/nexus-security-center.py", "desktop/nexus-notifications.py", "desktop/nexus-notes.py", "desktop/nexus-backup.py", "desktop/nexus-power.py", "desktop/nexus-network.py"):
+          for filename in ("desktop/nexus-files.py", "desktop/nexus-dock.py", "desktop/nexus-control-center.py", "desktop/nexus-system-monitor.py", "desktop/nexus-diagnostics.py", "desktop/nexus-app-center.py", "desktop/nexus-personalization.py", "desktop/nexus-security-center.py", "desktop/nexus-notifications.py", "desktop/nexus-notes.py", "desktop/nexus-backup.py", "desktop/nexus-power.py", "desktop/nexus-network.py", "desktop/nexus-hub.py"):
               ast.parse(Path(filename).read_text(encoding="utf-8"))
               print(filename + " syntax OK")
           PY
@@ -44,6 +44,7 @@ jobs:
           test -s desktop/nexus-backup.py
           test -s desktop/nexus-power.py
           test -s desktop/nexus-network.py
+          test -s desktop/nexus-hub.py
       - name: Check SVG is well-formed
         run: |
           python3 - <<'PY'
@@ -85,3 +86,5 @@ jobs:
           grep -q "NEXUS Backup" desktop/nexus-backup.py
           grep -q "NEXUS Power" desktop/nexus-power.py
           grep -q "NEXUS Network" desktop/nexus-network.py
+          grep -q "nexus-hub.py" install.sh
+          grep -q "NEXUS Hub" desktop/nexus-hub.py
