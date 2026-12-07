@@ -32,7 +32,8 @@ jobs:
           test -s desktop/nexus-menu.desktop
           test -s desktop/nexus-files.py
           test -s desktop/nexus-dock.py
-          test -s desktop/nexus-login-preview.html\n          test -s desktop/nexus-control-center.py
+          test -s desktop/nexus-login-preview.html
+          test -s desktop/nexus-control-center.py
       - name: Check SVG is well-formed
         run: |
           python3 - <<'PY'
@@ -50,4 +51,6 @@ jobs:
           grep -q "wmctrl" desktop/nexus-dock.py
           grep -q "NEXUS Files" desktop/nexus-files.py
           grep -q "Vista de demostración" desktop/nexus-login-preview.html
-          grep -q "nexus-login-preview.html" install.sh\n          grep -q "nexus-control-center.py" install.sh\n          grep -q "NEXUS Control Center" install.sh
+          grep -q "nexus-login-preview.html" install.sh
+          grep -q "nexus-control-center.py" install.sh
+          grep -q "NEXUS Control Center" install.sh
