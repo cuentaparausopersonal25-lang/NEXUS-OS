@@ -24,7 +24,8 @@ for required in \
   "$DESKTOP_DIR/nexus-login-preview.html" \
   "$DESKTOP_DIR/nexus-control-center.py" \
   "$DESKTOP_DIR/nexus-system-monitor.py" \
-  "$DESKTOP_DIR/nexus-diagnostics.py"; do
+  "$DESKTOP_DIR/nexus-diagnostics.py" \
+  "$DESKTOP_DIR/nexus-app-center.py"; do
   if [[ ! -s "$required" ]]; then
     echo "Falta un archivo necesario: $required"
     exit 1
@@ -56,6 +57,7 @@ install -m 0644 "$DESKTOP_DIR/nexus-login-preview.html" "$APP_DIR/nexus-login-pr
 install -m 0644 "$DESKTOP_DIR/nexus-control-center.py" "$APP_DIR/nexus-control-center.py"
 install -m 0644 "$DESKTOP_DIR/nexus-system-monitor.py" "$APP_DIR/nexus-system-monitor.py"
 install -m 0644 "$DESKTOP_DIR/nexus-diagnostics.py" "$APP_DIR/nexus-diagnostics.py"
+install -m 0644 "$DESKTOP_DIR/nexus-app-center.py" "$APP_DIR/nexus-app-center.py"
 
 cat > "$USER_APPS/nexus-welcome.desktop" <<DESKTOP
 [Desktop Entry]
@@ -175,7 +177,18 @@ Icon=utilities-system-monitor
 Terminal=false
 Categories=System;Utility;
 DESKTOP
-  echo "NEXUS Files, Dock, Control Center, System Monitor y Diagnostics disponibles (Tkinter detectado)."
+  cat > "$USER_APPS/nexus-app-center.desktop" <<DESKTOP
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=NEXUS App Center
+Comment=Explorar e instalar programas con autorización
+Exec=python3 "$APP_DIR/nexus-app-center.py"
+Icon=system-software-install
+Terminal=false
+Categories=System;PackageManager;
+DESKTOP
+  echo "NEXUS Files, Dock, Control Center, System Monitor, Diagnostics y App Center disponibles (Tkinter detectado)."
 else
   cat > "$USER_APPS/nexus-files.desktop" <<'DESKTOP'
 [Desktop Entry]
@@ -188,7 +201,7 @@ Icon=system-file-manager
 Terminal=false
 Categories=Utility;FileManager;
 DESKTOP
-  rm -f "$USER_APPS/nexus-dock.desktop" "$USER_APPS/nexus-control-center.desktop" "$USER_APPS/nexus-system-monitor.desktop" "$USER_APPS/nexus-diagnostics.desktop"
+  rm -f "$USER_APPS/nexus-dock.desktop" "$USER_APPS/nexus-control-center.desktop" "$USER_APPS/nexus-system-monitor.desktop" "$USER_APPS/nexus-diagnostics.desktop" "$USER_APPS/nexus-app-center.desktop"
   echo "Tkinter no está instalado: se usará Thunar y no se crearán las aplicaciones Tkinter."
 fi
 
@@ -199,10 +212,11 @@ xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/image-path \
 
 echo "[4/4] Finalizando..."
 echo
-echo "NEXUS OS Prototype 1.0 quedó aplicado al usuario actual."
+echo "NEXUS OS Prototype 1.1 quedó aplicado al usuario actual."
 echo "Buscá las aplicaciones NEXUS en el menú de XFCE."
 echo "El selector de ventanas del Dock requiere wmctrl; el resto funciona sin él."
 echo "System Monitor actualiza CPU, RAM y disco mientras la ventana permanece abierta."
 echo "Diagnostics realiza comprobaciones locales de solo lectura."
+echo "App Center instala paquetes solo tras confirmación y autorización del sistema."
 echo "El panel original de XFCE no se modifica."
 echo "Si algún cambio visual no aparece, cerrá sesión y volvé a entrar."
