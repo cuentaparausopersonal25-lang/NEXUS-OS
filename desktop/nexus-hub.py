@@ -70,7 +70,7 @@ class Hub:
         self.cards.bind("<Configure>", lambda _: self.canvas.configure(scrollregion=self.canvas.bbox("all")))
         self.canvas.bind("<Configure>", lambda e: self.canvas.itemconfigure(self.window, width=e.width))
         self.root.bind("<Control-f>", lambda _: self.focus_search())
-        footer = tk.Label(self.root, text="NEXUS OS 2.1 · Aplicaciones locales · Bajo consumo · Sin servicios en segundo plano",
+        footer = tk.Label(self.root, text="NEXUS OS 2.2 · Aplicaciones locales · Bajo consumo · Sin servicios en segundo plano",
                           bg=BG, fg=MUTED, font=("Segoe UI", 9))
         footer.pack(fill="x", padx=24, pady=10)
 
