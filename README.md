@@ -1,6 +1,18 @@
-# NEXUS OS — prototipo 1.5
+# NEXUS OS — prototipo 1.9
 
 **NEXUS OS** es un prototipo de distribución Linux ligera basado en Ubuntu 24.04 LTS y XFCE.
+
+## Novedades de 1.9
+- **NEXUS Network**, diagnóstico local de interfaces, direcciones y rutas; no modifica conexiones.
+
+## Novedades de 1.8
+- **NEXUS Power**, lectura de información disponible de batería y alimentación desde `/sys/class/power_supply`; no cambia perfiles.
+
+## Novedades de 1.7
+- **NEXUS Backup**, creación de archivos ZIP a partir de una carpeta elegida y verificación de integridad. No borra ni mueve originales.
+
+## Novedades de 1.6
+- **NEXUS Notes**, editor local de notas con guardado persistente en el perfil del usuario.
 
 ## Novedades de 1.5
 - **NEXUS Notifications Center**, bandeja local con creación manual de avisos, estado leído/no leído, eliminación e historial persistente limitado a 200 entradas. No intercepta notificaciones del sistema ni ejecuta un daemon.
@@ -37,7 +49,7 @@ Esta versión personaliza XFCE y agrega pequeñas aplicaciones de escritorio. **
 ## Requisitos
 - Ubuntu 24.04 de 64 bits con XFCE completo.
 - `xfconf-query` y `xfce4-popup-applicationsmenu`.
-- Python 3 y Tkinter para NEXUS Files, NEXUS Dock, NEXUS Control Center, NEXUS System Monitor, NEXUS Diagnostics, NEXUS App Center, NEXUS Personalization y NEXUS Security Center y Notifications Center.
+- Python 3 y Tkinter para NEXUS Files, NEXUS Dock, NEXUS Control Center, NEXUS System Monitor, NEXUS Diagnostics, NEXUS App Center, NEXUS Personalization y NEXUS Security Center, Notifications Center, Notes, Backup, Power y Network.
 - `wmctrl` opcional para el selector de ventanas.
 - Usuario normal (no root).
 
