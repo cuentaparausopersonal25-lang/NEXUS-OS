@@ -1,0 +1,49 @@
+name: Build NEXUS OS Ubuntu package
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate source
+        run: |
+          bash -n install.sh
+          bash -n packaging/build-deb.sh
+          python3 - <<'PY'
+          import ast
+          from pathlib import Path
+          for path in sorted(Path("desktop").glob("*.py")):
+              ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+          print("Python syntax validation passed")
+          PY
+      - name: Build Debian package
+        run: |
+          chmod +x packaging/build-deb.sh
+          NEXUS_VERSION="${GITHUB_REF_NAME#v}"
+          if [[ "$NEXUS_VERSION" == "$GITHUB_REF_NAME" || -z "$NEXUS_VERSION" ]]; then NEXUS_VERSION="2.2.0"; fi
+          NEXUS_VERSION="$NEXUS_VERSION" packaging/build-deb.sh
+      - name: Inspect package
+        run: |
+          dpkg-deb --info dist/*.deb
+          dpkg-deb --contents dist/*.deb
+          test -s dist/SHA256SUMS
+          sha256sum --check dist/SHA256SUMS
+      - name: Upload installable package
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEXUS-OS-Ubuntu-24.04-package
+          path: |
+            dist/*.deb
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30
