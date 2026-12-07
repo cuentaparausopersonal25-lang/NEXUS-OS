@@ -1,6 +1,11 @@
-# NEXUS OS — prototipo 2.0
+# NEXUS OS — prototipo 2.1
 
 **NEXUS OS** es un prototipo de distribución Linux ligera basado en Ubuntu 24.04 LTS y XFCE.
+
+## Novedades de 2.1
+- **NEXUS Calculator**, calculadora local con evaluación aritmética restringida mediante AST; no ejecuta código arbitrario.
+- **NEXUS Calendar**, calendario mensual local sin conexión.
+- **NEXUS Processes**, consulta procesos desde `/proc` en modo solo lectura; no permite finalizarlos.
 
 ## Novedades de 2.0
 - **NEXUS Hub**, lanzador central con búsqueda instantánea, filtros por categoría y acceso a las aplicaciones disponibles. Los accesos no instalados aparecen deshabilitados.
@@ -51,7 +56,7 @@
 El archivo [ROADMAP-100.md](ROADMAP-100.md) contiene 100 objetivos organizados por áreas. Las casillas indican trabajo pendiente y solo deben marcarse cuando exista implementación y validación.
 
 ## Estado real
-La versión 2.0 incorpora NEXUS Hub, un lanzador central con búsqueda y filtros, además de personalizar XFCE y agregar pequeñas aplicaciones de escritorio. **No es todavía una ISO booteable ni un sistema operativo independiente**. El menú y el panel del sistema siguen siendo los de XFCE. No instala un kernel propio, no reemplaza Windows y no modifica particiones.
+La versión 2.1 incorpora NEXUS Hub, Calculator, Calendar y Processes, un lanzador central con búsqueda y filtros, además de personalizar XFCE y agregar pequeñas aplicaciones de escritorio. **No es todavía una ISO booteable ni un sistema operativo independiente**. El menú y el panel del sistema siguen siendo los de XFCE. No instala un kernel propio, no reemplaza Windows y no modifica particiones.
 
 ## Requisitos
 - Ubuntu 24.04 de 64 bits con XFCE completo.
