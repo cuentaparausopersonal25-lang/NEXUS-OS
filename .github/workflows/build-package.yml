@@ -37,7 +37,7 @@ jobs:
           dpkg-deb --info dist/*.deb
           dpkg-deb --contents dist/*.deb
           test -s dist/SHA256SUMS
-          sha256sum --check dist/SHA256SUMS
+          cd dist && sha256sum --check SHA256SUMS
       - name: Upload installable package
         uses: actions/upload-artifact@v4
         with:
