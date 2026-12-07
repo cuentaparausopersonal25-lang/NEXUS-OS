@@ -24,6 +24,7 @@ jobs:
       - name: Check required files
         run: |
           test -s README.md
+          test -s ROADMAP-100.md
           test -s install.sh
           test -s assets/nexus-wallpaper.svg
           test -s config/gtk-3.0/gtk.css
@@ -88,3 +89,9 @@ jobs:
           grep -q "NEXUS Network" desktop/nexus-network.py
           grep -q "nexus-hub.py" install.sh
           grep -q "NEXUS Hub" desktop/nexus-hub.py
+          python3 - <<'PY'
+          from pathlib import Path
+          lines = [line for line in Path("ROADMAP-100.md").read_text(encoding="utf-8").splitlines() if line.startswith("- [ ] ") and line[6:9].isdigit()]
+          assert len(lines) == 100, f"Expected 100 roadmap items, found {len(lines)}"
+          print("100 roadmap items OK")
+          PY
