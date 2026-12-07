@@ -56,27 +56,50 @@ class NexusFiles:
         entry.pack(side="left", fill="x", expand=True, padx=(12, 0), ipady=7)
         self.search.trace_add("write", lambda *_: self.refresh())
 
-        body = tk.Frame(self.root, bg=PANEL, padx=8, pady=8)
+        body = tk.Frame(self.root, bg=BG)
         body.pack(fill="both", expand=True, padx=16, pady=(0, 10))
-        self.listing = ttk.Treeview(body, columns=("kind", "size"), show="tree headings")
+        side = tk.Frame(body, bg=PANEL, width=155, padx=8, pady=10)
+        side.pack(side="left", fill="y", padx=(0, 8))
+        side.pack_propagate(False)
+        tk.Label(side, text="FAVORITOS", bg=PANEL, fg=CYAN,
+                 font=("Segoe UI", 9, "bold")).pack(anchor="w", pady=(0, 8))
+        for label, folder in (("⌂ Inicio", HOME), ("Escritorio", HOME / "Desktop"),
+                              ("Documentos", HOME / "Documents"), ("Descargas", HOME / "Downloads"),
+                              ("Imágenes", HOME / "Pictures")):
+            tk.Button(side, text=label, command=lambda p=folder: self.show_folder(p),
+                      bg=PANEL, fg=TEXT, activebackground="#2457a1",
+                      activeforeground="white", relief="flat", anchor="w",
+                      padx=6, pady=7).pack(fill="x")
+        listing_panel = tk.Frame(body, bg=PANEL, padx=8, pady=8)
+        listing_panel.pack(side="left", fill="both", expand=True)
+        viewbar = tk.Frame(listing_panel, bg=PANEL)
+        viewbar.pack(fill="x", pady=(0, 6))
+        tk.Label(viewbar, text="CONTENIDO", bg=PANEL, fg=CYAN,
+                 font=("Segoe UI", 9, "bold")).pack(side="left")
+        ttk.Combobox(viewbar, textvariable=self.view_mode, state="readonly",
+                     values=["Lista", "Cuadrícula"], width=12).pack(side="right")
+        self.view_mode.trace_add("write", lambda *_: self.refresh())
+        self.listing = ttk.Treeview(listing_panel, columns=("kind", "size"), show="tree headings")
         self.listing.heading("#0", text="Nombre")
         self.listing.heading("kind", text="Tipo")
         self.listing.heading("size", text="Tamaño")
         self.listing.column("#0", width=470)
         self.listing.column("kind", width=130)
         self.listing.column("size", width=120, anchor="e")
-        scroll = ttk.Scrollbar(body, orient="vertical", command=self.listing.yview)
+        scroll = ttk.Scrollbar(listing_panel, orient="vertical", command=self.listing.yview)
         self.listing.configure(yscrollcommand=scroll.set)
         self.listing.pack(side="left", fill="both", expand=True)
         scroll.pack(side="right", fill="y")
         self.listing.bind("<Double-1>", self.open_selected)
         self.listing.bind("<Return>", self.open_selected)
+        self.listing.bind("<<TreeviewSelect>>", self.show_info)
 
         footer = tk.Frame(self.root, bg=BG, padx=18, pady=9)
         footer.pack(fill="x")
         tk.Button(footer, text="+ Nueva carpeta", command=self.new_folder,
                   bg="#2457a1", fg="white", activebackground="#326fc5",
                   relief="flat", padx=12, pady=7).pack(side="left")
+        tk.Button(footer, text="ⓘ Información", command=self.show_selected_info, bg="#1c3152", fg=TEXT, relief="flat", padx=10, pady=7).pack(side="left", padx=8)
         self.status = tk.Label(footer, text="Listo", bg=BG, fg=MUTED)
         self.status.pack(side="right")
 
@@ -119,12 +142,38 @@ class NexusFiles:
                     kind = "Carpeta" if is_dir else (item.suffix[1:].upper() or "Archivo")
                 except OSError:
                     size, kind = "—", "Sin acceso"
-                self.listing.insert("", "end", iid=str(item), text=("📁  " if is_dir else "📄  ") + item.name,
+                prefix = ("▦  " if is_dir else "▤  ") if self.view_mode.get() == "Cuadrícula" else ("📁  " if is_dir else "📄  ")
+                self.listing.insert("", "end", iid=str(item), text=prefix + item.name,
                                     values=(kind, size))
                 shown += 1
             self.status.config(text=f"{shown} elementos · {self.current}")
         except OSError as exc:
             messagebox.showerror("NEXUS Files", f"No se pudo leer la carpeta.\n{exc}")
+
+    def show_info(self, _event=None):
+        item = self.selected_path()
+        if item is None:
+            return
+        try:
+            info = item.stat()
+            kind = "Carpeta" if item.is_dir() else "Archivo"
+            self.status.config(text=f"{kind} · {self.human_size(info.st_size)} · {item.name}")
+        except OSError:
+            self.status.config(text=f"Sin acceso · {item.name}")
+
+    def show_selected_info(self):
+        item = self.selected_path()
+        if item is None:
+            messagebox.showinfo("NEXUS Files", "Seleccioná un archivo o carpeta primero.")
+            return
+        try:
+            info = item.stat()
+            kind = "Carpeta" if item.is_dir() else "Archivo"
+            from datetime import datetime
+            details = f"Nombre: {item.name}\nTipo: {kind}\nUbicación: {item.parent}\nTamaño: {self.human_size(info.st_size)}\nModificado: {datetime.fromtimestamp(info.st_mtime):%Y-%m-%d %H:%M:%S}"
+            messagebox.showinfo("Información del elemento", details)
+        except OSError as exc:
+            messagebox.showerror("NEXUS Files", f"No se pudo leer la información.\n{exc}")
 
     @staticmethod
     def human_size(size):
