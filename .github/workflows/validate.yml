@@ -17,7 +17,7 @@ jobs:
           python3 - <<'PY'
           import ast
           from pathlib import Path
-          for filename in ("desktop/nexus-files.py", "desktop/nexus-dock.py", "desktop/nexus-control-center.py", "desktop/nexus-system-monitor.py"):
+          for filename in ("desktop/nexus-files.py", "desktop/nexus-dock.py", "desktop/nexus-control-center.py", "desktop/nexus-system-monitor.py", "desktop/nexus-diagnostics.py"):
               ast.parse(Path(filename).read_text(encoding="utf-8"))
               print(filename + " syntax OK")
           PY
@@ -35,6 +35,7 @@ jobs:
           test -s desktop/nexus-login-preview.html
           test -s desktop/nexus-control-center.py
           test -s desktop/nexus-system-monitor.py
+          test -s desktop/nexus-diagnostics.py
       - name: Check SVG is well-formed
         run: |
           python3 - <<'PY'
@@ -57,3 +58,5 @@ jobs:
           grep -q "NEXUS Control Center" install.sh
           grep -q "nexus-system-monitor.py" install.sh
           grep -q "NEXUS System Monitor" desktop/nexus-system-monitor.py
+          grep -q "nexus-diagnostics.py" install.sh
+          grep -q "NEXUS Diagnostics" desktop/nexus-diagnostics.py
