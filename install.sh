@@ -25,7 +25,8 @@ for required in \
   "$DESKTOP_DIR/nexus-control-center.py" \
   "$DESKTOP_DIR/nexus-system-monitor.py" \
   "$DESKTOP_DIR/nexus-diagnostics.py" \
-  "$DESKTOP_DIR/nexus-app-center.py"; do
+  "$DESKTOP_DIR/nexus-app-center.py" \
+  "$DESKTOP_DIR/nexus-personalization.py"; do
   if [[ ! -s "$required" ]]; then
     echo "Falta un archivo necesario: $required"
     exit 1
@@ -58,6 +59,7 @@ install -m 0644 "$DESKTOP_DIR/nexus-control-center.py" "$APP_DIR/nexus-control-c
 install -m 0644 "$DESKTOP_DIR/nexus-system-monitor.py" "$APP_DIR/nexus-system-monitor.py"
 install -m 0644 "$DESKTOP_DIR/nexus-diagnostics.py" "$APP_DIR/nexus-diagnostics.py"
 install -m 0644 "$DESKTOP_DIR/nexus-app-center.py" "$APP_DIR/nexus-app-center.py"
+install -m 0644 "$DESKTOP_DIR/nexus-personalization.py" "$APP_DIR/nexus-personalization.py"
 
 cat > "$USER_APPS/nexus-welcome.desktop" <<DESKTOP
 [Desktop Entry]
@@ -177,6 +179,17 @@ Icon=utilities-system-monitor
 Terminal=false
 Categories=System;Utility;
 DESKTOP
+  cat > "$USER_APPS/nexus-personalization.desktop" <<DESKTOP
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=NEXUS Personalization
+Comment=Elegir temas y fondos para NEXUS
+Exec=python3 "$APP_DIR/nexus-personalization.py"
+Icon=preferences-desktop-theme
+Terminal=false
+Categories=Settings;DesktopSettings;
+DESKTOP
   cat > "$USER_APPS/nexus-app-center.desktop" <<DESKTOP
 [Desktop Entry]
 Version=1.0
@@ -188,7 +201,7 @@ Icon=system-software-install
 Terminal=false
 Categories=System;PackageManager;
 DESKTOP
-  echo "NEXUS Files, Dock, Control Center, System Monitor, Diagnostics y App Center disponibles (Tkinter detectado)."
+  echo "NEXUS Files, Dock, Control Center, System Monitor, Diagnostics, App Center y Personalization disponibles (Tkinter detectado)."
 else
   cat > "$USER_APPS/nexus-files.desktop" <<'DESKTOP'
 [Desktop Entry]
@@ -212,11 +225,12 @@ xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/image-path \
 
 echo "[4/4] Finalizando..."
 echo
-echo "NEXUS OS Prototype 1.1 quedó aplicado al usuario actual."
+echo "NEXUS OS Prototype 1.2 quedó aplicado al usuario actual."
 echo "Buscá las aplicaciones NEXUS en el menú de XFCE."
 echo "El selector de ventanas del Dock requiere wmctrl; el resto funciona sin él."
 echo "System Monitor actualiza CPU, RAM y disco mientras la ventana permanece abierta."
 echo "Diagnostics realiza comprobaciones locales de solo lectura."
 echo "App Center instala paquetes solo tras confirmación y autorización del sistema."
+echo "Personalization aplica temas y fondos en el usuario actual."
 echo "El panel original de XFCE no se modifica."
 echo "Si algún cambio visual no aparece, cerrá sesión y volvé a entrar."
